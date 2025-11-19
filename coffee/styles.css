@@ -1,0 +1,277 @@
+.form-main-title {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+.form-top .section-lead {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+.wizard-step.active .step-label {
+  color: #fff !important;
+  background: linear-gradient(90deg, #ff9800, #e65100);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(107,66,38,0.10);
+  opacity: 1;
+}
+/* Modern styles matching the reference aesthetic (warm coffee palette, subtle shadows, smooth transitions)
+   Fonts: Inter (from Google Fonts). Colors chosen to match the reference's warm brown/cream look.
+*/
+:root{
+  --bg-0: #fbf7f4; /* page background */
+  --bg-1: #f6efe9;
+  --card: #ffffff;
+  --accent: #6b4226; /* deep coffee */
+  --accent-2: #8d5b3d; /* secondary */
+  --muted: #7a6b60;
+  --text: #1f1f1f;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 30px rgba(43,33,29,0.07);
+  --radius: 12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.45;color:var(--text);background:linear-gradient(180deg,var(--bg-0),var(--bg-1));margin:0;-webkit-font-smoothing:antialiased}
+
+/* Header */
+.header{position:fixed;inset:0 0 auto 0;top:0;left:0;right:0;background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.04);z-index:60}
+.header-inner{max-width:1150px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:700}
+.logo svg{background:var(--accent);color:#fff;padding:6px;border-radius:8px}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+.nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;transition:all .18s ease}
+.nav a:hover,.nav a:focus{color:var(--accent);transform:translateY(-2px)}
+
+.header-actions{display:flex;align-items:center;gap:12px}
+.btn{font-weight:600;border-radius:10px;padding:10px 14px;border:0;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.btn:focus{outline:3px solid rgba(107,66,38,0.12);outline-offset:3px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary, .btn-next, #dismiss-notice.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(107,66,38,0.15)}
+.btn-secondary{background:transparent;color:var(--accent);border:1px solid rgba(107,66,38,0.08)}
+.btn-cta{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff}
+.btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--muted)}
+
+.hamburger{display:none;position:relative;width:42px;height:36px;border-radius:10px;border:0;background:transparent;cursor:pointer}
+.hamburger span{display:block;height:3px;background:var(--text);border-radius:3px;margin:6px 8px;transition:all .18s ease}
+
+/* Hero */
+.hero{padding:110px 20px 40px;max-width:1150px;margin:0 auto}
+.hero-inner{display:flex;align-items:center;gap:32px}
+.hero-copy{flex:1}
+.hero h1{font-size:2.2rem;margin:0 0 10px}
+.subtitle{color:var(--muted);margin:0 0 18px}
+.hero-cta .btn{margin-right:12px}
+.hero-art{flex:0 0 320px;opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+
+/* Register */
+.container{max-width:1150px;margin:0 auto;padding:24px}
+.register .card{padding:20px;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+.form-card .progress-bar{height:8px;background:linear-gradient(90deg,rgba(107,66,38,0.06),rgba(107,66,38,0.03));border-radius:8px;margin-bottom:14px;overflow:hidden}
+.form-card .progress{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0}
+.form-step{display:block;padding:8px 0}
+.form-step[hidden]{display:none}
+.form-card .form-top{display:flex;justify-content:center;margin-top:-44px}
+.form-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.form-top .icon-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(107,66,38,0.12);
+  font-size: 22px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.form-main-title, .form-top .section-lead {
+  text-align: center;
+  width: 100%;
+}
+.form-card .icon-circle{width:72px;height:72px;border-radius:999px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 30px rgba(107,66,38,0.12);font-size:22px}
+.form-card .icon-circle i{transform:translateY(2px)}
+
+label{display:block;margin:10px 0 6px;font-weight:600}
+label .label-icon{margin-right:10px;color:var(--accent);min-width:20px}
+input[type="text"],input[type="email"],select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:linear-gradient(180deg,#fff,#faf7f5);transition:box-shadow .18s ease, transform .12s ease;color:var(--text)}
+input::placeholder,textarea::placeholder{color:#c59a78}
+input[type="text"]:focus,input[type="email"]:focus,select:focus,textarea:focus{box-shadow:0 12px 30px rgba(107,66,38,0.08);transform:translateY(-2px);outline:none}
+input[type="range"]{width:100%}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.form-actions .btn-primary, .form-actions .btn-next {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* make final CTA full width inside the form */
+.form-actions-final .full{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:12px;font-size:1rem}
+.form-actions-final .full i{font-size:1.05rem}
+
+/* Dashboard grid */
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+.table-card .table-wrap{overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 4px;background:var(--card);box-shadow:0 2px 12px rgba(107,66,38,0.04)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f3e7db;transition:background .18s}
+th{background:linear-gradient(90deg,#f6efe9 60%,#fbeee0 100%);color:var(--accent);font-weight:700;cursor:pointer;border-bottom:2px solid #e6d3c2;}
+tbody tr{background:linear-gradient(90deg,#fff,#f6efe9 80%);border-radius:8px;box-shadow:0 1px 4px rgba(107,66,38,0.03)}
+tbody tr:hover td{background:rgba(255,236,200,0.18);color:var(--accent-2);}
+td{color:var(--text);}
+td:last-child, th:last-child { color: var(--muted); font-size: 0.98em; }
+
+.card-header{font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card-small{padding:12px;background:var(--card);border-radius:10px;box-shadow:var(--shadow)}
+.charts{display:flex;gap:12px;flex-direction:column}
+
+/* Footer */
+.site-footer{padding:20px 0;background:transparent;margin-top:22px}
+.footer-inner{max-width:1150px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 24px}
+.footer-right a{margin-left:12px;color:var(--muted);text-decoration:none}
+
+/* Data notice */
+.data-notice{position:fixed;right:18px;bottom:18px;background:var(--card);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;transform:translateY(30px);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .45s}
+.data-notice.show{transform:translateY(0);opacity:1}
+
+/* Small helpers & responsiveness */
+@media (max-width:900px){
+  .nav{display:none}
+  .hamburger{display:block}
+  .hero-inner{flex-direction:column;align-items:flex-start}
+  .hero-art{width:100%;flex:auto}
+  .charts{flex-direction:column}
+  .grid{grid-template-columns:1fr}
+}
+
+@media (min-width:901px){
+  .grid{grid-template-columns:1fr 420px}
+  .charts{flex-direction:column}
+}
+
+/* small animation classes used by JS */
+.fade-in{opacity:1;transform:none;transition:opacity .6s ease, transform .6s ease}
+.card{transition:transform .28s ease, box-shadow .28s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(43,33,29,0.08)}
+
+/* focus-visible for keyboard accessibility */
+:focus{outline:none}
+:focus-visible{outline:3px solid rgba(107,66,38,0.12);outline-offset:3px}
+
+/* small utility */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* Table responsive scroll */
+.table-wrap{overflow:auto}
+
+.review-block{padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#faf7f5);border:1px solid rgba(0,0,0,0.04)}
+
+.section-lead{color:var(--muted);margin-top:6px}
+
+/* visual sugar: simple transition for buttons */
+.btn,button,input[type="submit"]{transition:all .18s ease}
+
+.card-small canvas{width:100% !important;max-height:220px}
+
+.social i{font-size:1rem}
+
+.brand{font-size:1.05rem}
+
+/* Wizard steps indicator */
+.wizard-steps {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+  color: #b07a5a;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0.7;
+  transition: color .2s, opacity .2s;
+}
+.wizard-step.active {
+  color: #fff;
+  opacity: 1;
+}
+.wizard-step .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 8px rgba(107,66,38,0.10);
+  border: 2px solid #fff7f0;
+}
+.wizard-step.active .step-num {
+  background: linear-gradient(180deg, #ff9800, #e65100);
+  color: #fff;
+  border-color: #ff9800;
+}
+.wizard-step .step-label {
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+@media (max-width: 576px) {
+  .wizard-steps { gap: 4px; }
+  .wizard-step { min-width: 54px; font-size: 0.95rem; }
+  .wizard-step .step-num { width: 28px; height: 28px; font-size: 0.98rem; }
+}
+
+/* Form max width for mobile */
+.form-card { max-width: 430px; margin-left: auto; margin-right: auto; }
+
+/* Make Bootstrap form controls have slightly larger padding on small screens */
+@media (max-width:576px){
+  .form-control, .form-select{padding:1rem 0.9rem;font-size:1rem}
+  .form-range{height:36px}
+  .form-card .icon-circle{width:64px;height:64px}
+}
+
+/* Badge styles for bean and roast values */
+.badge {
+  display: inline-block;
+  padding: 0.32em 0.7em;
+  font-size: 0.98em;
+  font-weight: 600;
+  border-radius: 1em;
+  background: #f6efe9;
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(107,66,38,0.07);
+  margin-right: 2px;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+.badge-bean.arabica { background: #ffe0b2; color: #6b4226; }
+.badge-bean.robusta { background: #d7ccc8; color: #4e342e; }
+.badge-bean.liberica { background: #e1bee7; color: #5e3566; }
+.badge-bean.blend { background: #c8e6c9; color: #256029; }
+.badge-roast.light { background: #fff3e0; color: #b07a5a; }
+.badge-roast.medium { background: #ffe0b2; color: #8d5b3d; }
+.badge-roast.dark { background: #bcaaa4; color: #3e2723; }
